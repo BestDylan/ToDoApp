@@ -3,6 +3,7 @@
 
  let todoIteam = $state('');
  let todoList = $state([]);
+ 
 
     
     function additeam(event) {
@@ -17,18 +18,35 @@
         todoIteam= '';
     }
     $inspect(todoList);
+ function removeItem(event){
+    try{
+            if(event.target.value==true){ 
+                let oldLi = event.target.parentNode
+                //console.log(oldLi);
+                let newP = document.createElement('p');
+                for (const attr of oldLi.attributes) {
+                    newP.setAttribute(attr.name, attr.value);
+                }
+                newP.append(...oldLi.childNodes);
 
-    function removeItem (index){
-        try{
-        if(todoIteam.done==true){
-            
-        } else{
+                oldLi.replaceWith(newP);
+            }else{
+                let oldP = event.target.parentNode
+                //console.log(oldP);
+                let newLi = document.createElement('li');
+                for (const attr of oldP.attributes) {
+                    newLi.setAttribute(attr.name, attr.value);
+                }
+                newLi.append(...oldP.childNodes);
 
-        }
+                oldP.replaceWith(newLi);
+            }
         } catch {
             error;
+            console.log (error);
         }
-    }
+    
+ }
 </script>
 
 
@@ -41,9 +59,9 @@
 <div class = "ww3">
     <ol>
         {#each todoList as item, index}
-            <li class = "em">
+            <li class = "em" >
                 <span class:done={item.done}>{item.text}</span>
-                <input type="checkbox" bind:checked={item.done} onclick={()=> removeItem}>
+                <input type="checkbox" bind:checked={item.done} onclick={()=> removeItem(event)}>
             </li>
         {/each}
     </ol>
